@@ -1,6 +1,6 @@
 Dash gauge for visualizing data from a Tech Edge wideband DAQ.
 
-![dash installation photo](https://github.com/Luthor2k/vanagauge/blob/master/vanagauge-system-diagram.png)
+![dash installation photo](https://github.com/Luthor2k/vanagauge/blob/master/Vanagauge-Trip-Review.png)
 ![dash installation photo](https://github.com/Luthor2k/vanagauge/blob/master/dash%20gauge%20installed.jpg)
 ![rendering](https://github.com/Luthor2k/vanagauge/blob/master/render.png)
 
