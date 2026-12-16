@@ -1,15 +1,15 @@
 Dash gauge for visualizing data from a Tech Edge wideband DAQ. The system is installed in a 1982 VW vanagon with a 1.6L diesel engine. A turbocharger and aftercooler have been installed to get the 50HP up to around 70HP. An oxidation catalyst has been installed to reduce emissions. The DAQ recorder has helped tune these modifications and monitor for abnormal operating conditions.
 
 
-![dash installation photo](https://github.com/Luthor2k/vanagauge/blob/master/Vanagauge-Trip-Review.png)
+![dash installation photo](docs/images/Vanagauge-Trip-Review.png)
 
 The touchscreen buttons tag the next CSV row with `hill_climb`, `coastdown`, `setting_change` or `weird_event`. That last button lets me find an unexpected reading in a long drive without remembering the time.
 
-![dash installation photo](https://github.com/Luthor2k/vanagauge/blob/master/dash%20gauge%20installed.jpg)
+![dash installation photo](docs/images/dash%20gauge%20installed.jpg)
 
 The housing is printed in PETG. Standoffs for the Pi, power supply and accessories are modeled into the print. The mount allows for quick access to the internals via the two cap head screws and a hinge opposite them. The display unit replaces the existing ash tray. Hopefully nothing smokes.
 
-![rendering](https://github.com/Luthor2k/vanagauge/blob/master/render.png)
+![rendering](docs/images/render.png)
 
 ## What gets measured
 
@@ -84,3 +84,11 @@ Sensors:
 1x 30PSI Pressure Transducer at the intake manifold
 
 1x Hella air temperature sensor (HELLA 358058151) aka Bosch Temperature Sensor NTC M12-L, Order number 0280.130.039
+
+## Bench checks
+
+Run from the repository root with the dashboard stopped.
+
+    env/bin/python -m tools.techedge_probe
+    env/bin/python -m tools.bme280
+    env/bin/python -m tools.modbus --help
