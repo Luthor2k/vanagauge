@@ -1,8 +1,40 @@
-Dash gauge for visualizing data from a Tech Edge wideband DAQ.
+Dash gauge for visualizing data from a Tech Edge wideband DAQ. The system is installed in a 1982 VW vanagon with a 1.6L diesel engine. A turbocharger and aftercooler have been installed to get the 50HP up to around 70HP. An oxidation catalyst has been installed to reduce emissions. The DAQ recorder has helped tune these modifications and monitor for abnormal operating conditions.
+
 
 ![dash installation photo](https://github.com/Luthor2k/vanagauge/blob/master/Vanagauge-Trip-Review.png)
+
+The touchscreen buttons tag the next CSV row with `hill_climb`, `coastdown`, `setting_change` or `weird_event`. That last button lets me find an unexpected reading in a long drive without remembering the time.
+
 ![dash installation photo](https://github.com/Luthor2k/vanagauge/blob/master/dash%20gauge%20installed.jpg)
+
+The housing is printed in PETG. Standoffs for the Pi, power supply and accessories are modeled into the print. The mount allows for quick access to the internals via the two cap head screws and a hinge opposite them. The display unit replaces the existing ash tray. Hopefully nothing smokes.
+
 ![rendering](https://github.com/Luthor2k/vanagauge/blob/master/render.png)
+
+## What gets measured
+
+The [Tech Edge 2Y2](https://wbo2.com/2y/default.htm) sends binary frames to the Pi over a 19,200 baud serial link. The [serial decoder](techedge.py) converts the raw readings. The [dashboard](vanagauge.py) applies the vehicle-specific pressure and temperature calibrations. See the [sensor and controller datasheets](datasheets/) for reference.
+
+| Input | Measurement | CSV field |
+| --- | --- | --- |
+| ADC 1 | Oil pressure, psi | `OILP` |
+| ADC 2 | Manifold pressure, bar | `MAP` |
+| ADC 3 · NTC | Manifold air temperature, °C | `MAT` |
+| TC 1 · Type K | Exhaust gas temperature, °C | `EGT` |
+| TC 2 · Type K | Oil temperature, °C | `OILT` |
+| TC 3 · Type K | Intake air temperature, °C | `IAT` |
+| Wideband oxygen sensor | Excess air ratio, λ | `lambda` |
+| Engine speed input | Crankshaft speed, rpm | `RPM` |
+
+The [navigation module](gps_fused.py) combines a 9,600 baud GPS receiver with a BME280 barometer on I²C. The barometer tracks short-term elevation changes. GPS altitude gradually corrects the pressure-derived estimate. The dashboard suppresses climb-rate noise when the van is stationary.
+
+## From road test to trip review
+
+Each run produces a timestamped CSV in `~/vanagauge/logs/`. The display requests an update every 250 ms and writes a row on each update. Use the recorded timestamps for analysis because rendering time can vary.
+
+The trip review workflow in the diagram uses `rsync` to copy logs to a server for import into InfluxDB and review in Grafana. This repository covers the vehicle side. The server importer and Grafana configuration are separate.
+
+## Hardware and setup
 
 Setup:
 create a venv and install requirements.txt
