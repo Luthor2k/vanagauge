@@ -1,0 +1,11 @@
+[Unit]
+Description=shutsdown on pin 17 going low
+
+[Service]
+Type=simple
+ExecStart=/home/arthur/vanagauge/shutdownService.py
+Restart=always
+User=root
+
+[Install]
+WantedBy=default.target

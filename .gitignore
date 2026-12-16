@@ -4,3 +4,5 @@ tk_tools/
 __pycache__/
 .vscode/
 working/
+/.lgd-nfy*
+*.old
